@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="桌面抽焊烟机 V2 完整复刻教程，包含材料清单、六件 STL、装配爆炸图与通电检查。">
+  <meta name="theme-color" content="#202824">
+  <title>Extractor Fan V2 · 桌面抽焊烟机复刻手册</title>
+  <link rel="stylesheet" href="web/guide.css">
+  <script src="web/guide.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#guide">跳到教程</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-3.5 1.8-6 4-6 2.4 0 3.3 3.2.8 5.1L14 11m-3.7 0C7.3 9.3 4.2 9.5 3.1 11.4c-1.2 2.1 1.1 4.5 4 3.3l3.1-1.4m3.4.1c3 1.8 4.3 4.6 3.2 6.5-1.2 2.1-4.4 1.3-4.8-1.9l-.4-3.5"/></svg>
+        <span>Extractor Fan</span>
+      </a>
+      <nav aria-label="项目导航">
+        <a class="header-guide" href="#guide">复刻手册</a>
+        <a href="https://github.com/yuhuang007/Extractor-fan">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <img class="hero-product" src="web/cover.webp" width="1200" height="900" alt="V2 Blender 装配模型，可见圆形进风格栅、弧形风罩和左侧排风口" fetchpriority="high">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> V2 涡轮侧排版</p>
+          <h1 id="title">桌面抽焊烟机</h1>
+          <p class="hero-description">从零完成一台 3D 打印抽焊烟机。按清单备料、对孔试装，跟着爆炸图合盖。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#parts">开始复刻 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></a>
+            <a class="button secondary" href="V2/V2-fit.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> 下载 V2 打印包</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dl class="specs wrap" aria-label="主要规格">
+      <div><dt>机身尺寸</dt><dd>136 × 110 × 55.4 <small>mm</small></dd></div>
+      <div><dt>风机</dt><dd>12 V <small>离心侧排</small></dd></div>
+      <div><dt>可换滤棉</dt><dd>10 <small>mm 厚</small></dd></div>
+      <div><dt>正式打印</dt><dd>6 <small>件 STL</small></dd></div>
+    </dl>
+
+    <div class="wrap guide" id="guide">
+      <aside class="sidebar">
+        <nav aria-label="章节目录">
+          <p>章节目录</p>
+          <ol>
+            <li><a href="#parts"><span>01</span> 材料与尺寸</a></li>
+            <li><a href="#print"><span>02</span> 试片与打印</a></li>
+            <li><a href="#assembly"><span>03</span> 图解装配</a></li>
+            <li><a href="#test"><span>04</span> 通电与验收</a></li>
+            <li><a href="#files"><span>05</span> 文件与改模</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article>
+        <section id="parts" aria-labelledby="parts-title">
+          <div class="section-heading"><span>01</span><h2 id="parts-title">材料与尺寸</h2></div>
+          <p class="intro">正对进风格栅时，抽屉在上，排风在左，USB-C 和开关在右。选件时用卡尺核对外形、出线方向和实物孔距。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">材料</th><th scope="col">数量</th><th scope="col">型号与核对尺寸</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">离心风机</th><td>1</td><td>参考 Nidec 12 V、0.47 A。厚 32.9 mm，侧出口外廓 57.6 × 32.9 mm。核对两只固定耳、导线和偏置出口。</td></tr>
+                <tr><th scope="row">软滤棉</th><td>1 片</td><td>从大张滤棉裁出 78 × 78 × 10 mm，四边要能压入抽屉卡口。</td></tr>
+                <tr><th scope="row">闭孔泡棉</th><td>1 圈</td><td>实测风机到壳体短接框的间隙。约 1.2 mm 时，以 1.5 mm 厚的泡棉试配。</td></tr>
+                <tr><th scope="row">薄头螺丝／螺母</th><td>各 4</td><td>M2.5 × 6 十字薄头螺丝、六角螺母。背盖沉孔 Ø5.8 mm，深 1.1 mm。螺母参考对边 4.8 mm、厚 2 mm。</td></tr>
+                <tr><th scope="row">USB-C 充电板</th><td>1</td><td>17.8 × 14.2 mm，装在高台，USB-C 向侧壁。核对红蓝灯位置、口座外伸和焊点高度。</td></tr>
+                <tr><th scope="row">调压板</th><td>1</td><td>参考 XL6009 模块，PCB 43 × 21 mm，装在低台。确认蓝色电位器的螺钉能经背盖 Ø7 mm 孔调整。</td></tr>
+                <tr><th scope="row">电池座／滑动开关</th><td>各 1</td><td>单节 18650 电池座包络约 76 × 20.5 mm，沿用原滑动开关。充电、保护和供电匹配见<a href="#test">通电一节</a>。</td></tr>
+                <tr><th scope="row">工具与耗材</th><td>按需</td><td>打印耗材、卡尺、十字螺丝刀、电烙铁、热熔胶、PCB 绝缘固定材料、剪刀和万用表。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="print" aria-labelledby="print-title">
+          <div class="section-heading"><span>02</span><h2 id="print-title">试片与打印</h2></div>
+          <h3>先打试片</h3>
+          <ul class="steps compact">
+            <li><a href="V2/test/T1_Nuts.stl" download>T1 螺母试片</a>。分别试对边 4.8、4.9、5.0 mm 的孔。主壳用 4.9 mm，试嵌后检查螺母坐平、拧紧时不跟转。</li>
+            <li><a href="V2/test/T2_Panel.stl" download>T2 面板试片</a>。按背盖装配高度摆放，试插 USB-C，分别从灯窗和圆孔核对 LED 与调压螺钉。</li>
+            <li><a href="V2/test/T3_Fan.stl" download>T3 风机试片</a>。试两只 Ø3.3 mm 定位销及 Ø66 mm 座孔，核对耳座、机壳轮廓和出线。</li>
+            <li><a href="V2/test/T4_Groove.stl" download>T4 凹轨</a>和 <a href="V2/test/T5_Runner.stl" download>T5 凸轨</a>成对试配。去掉首层外扩和毛刺，凹槽里清干净再试滑入。</li>
+          </ul>
+          <h3>六件正式打印件</h3>
+          <p>按毫米导入切片器，保持 <strong>100% 比例</strong>，每个文件各打印一件。可从 0.2 mm 层高、3 道外墙开始试印，材料和温度按耗材配置设置。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">打印件</th><th scope="col">摆位与检查</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="V2/STL/01_Body.stl" download>01 主壳</a></th><td>进风面贴平台。检查侧排窗口上沿、抽屉口和凹轨桥接。</td></tr>
+                <tr><th scope="row"><a href="V2/STL/02_Saddle.stl" download>02 风机座</a></th><td>座板平放，定位销朝上。清理中心孔和侧边避让缺口。</td></tr>
+                <tr><th scope="row"><a href="V2/STL/03_Back.stl" download>03 背盖</a></th><td>检查四角平底沉孔的桥接和清理空间，试穿螺丝确认头部能沉入。</td></tr>
+                <tr><th scope="row"><a href="V2/STL/04_Filter.stl" download>04 滤棉抽屉</a></th><td>蛛网朝平台。检查八个卡口、拉手和止挡边缘。</td></tr>
+                <tr><th scope="row"><a href="V2/STL/05_Deck.stl" download>05 双板托架</a></th><td>底板贴平台，台阶朝上，清除焊点避让孔中的残料。</td></tr>
+                <tr><th scope="row"><a href="V2/STL/06_Hood.stl" download>06 可拆半罩</a></th><td>切片预览中确认弧边及凸轨的悬空区域。拆完局部支撑后试滑。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note"><strong>已有 V2 机身</strong>　这次背盖改版只需重打 03。四角螺丝孔中心沿用原位，灯窗相对早期背盖右移 12 mm。</p>
+        </section>
+
+        <section id="assembly" aria-labelledby="assembly-title">
+          <div class="section-heading"><span>03</span><h2 id="assembly-title">图解装配</h2></div>
+          <figure class="media">
+            <video id="assembly-video" width="1280" height="900" controls playsinline preload="metadata" poster="V2/exploded.png" aria-label="V2 中文字幕装配动画"><source src="V2/Assembly.mp4" type="video/mp4"></video>
+            <figcaption><span>33 秒装配动画 · 爆炸图约在第 11 秒</span><button class="inline-action" type="button" id="jump-exploded" hidden>跳到爆炸图 <span aria-hidden="true">→</span></button></figcaption>
+          </figure>
+          <p>放大看<a href="V2/assembly.png">中文标注爆炸图</a>，或在 <a href="V2/V2.blend" download>Blender 工程</a>第 130 帧旋转查看。以下按实际装配顺序进行。</p>
+          <ol class="assembly-steps">
+            <li><h3>装螺母、空电池座和开关</h3><p>取出电芯。在空主壳四个螺柱内热嵌 M2.5 六角螺母，等冷却后试拧。固定空电池座，再从内侧把拨柄穿出右壁。试拨满行程后固定开关两端，并绝缘端子。</p></li>
+            <li><h3>安放风机座和风机</h3><p>将 02 放在主壳台阶上，左侧缺口让开螺柱和排风短接框。风机吸入口朝正面，矩形出口朝左，两耳落在定位销上。先干装，确认风机壳贴稳、出线没有被夹住。</p></li>
+            <li><h3>围住排风接口</h3><p>沿风机排口裁连续的闭孔泡棉框，参考外廓 57.6 × 32.9 mm、内口 50.6 × 28.9 mm。内口偏置，以实物描边为准。泡棉要整圈贴合，角部对接，勿挡出口。试合盖后，在静止蜗壳接触限位的位置点少量热熔胶。</p></li>
+            <li><h3>把滤棉装进抽屉</h3><p>裁成 78 × 78 × 10 mm，先塞一边，再把另外三边压入八个卡口。托网朝进风面，抽屉从上沿滑到止肩。再把半罩的两条凸轨从顶部插入主壳凹槽，向下推到位。</p></li>
+            <li><h3>装双板托架，试合背盖</h3><p>充电板在高台，调压板在低台。用绝缘材料固定并给板底焊点留空。放入托架后试 USB-C 线、红蓝灯窗和 Ø7 mm 调压孔，确认螺丝刀对准电位器。整理导线后，用四颗薄头螺丝交叉拧紧背盖。</p></li>
+          </ol>
+          <div class="detail-photos">
+            <figure><a href="V2/joint.png"><img src="V2/joint.png" width="1280" height="800" alt="风机出风口和壳体之间的橙色泡棉密封框" loading="lazy"></a><figcaption>侧排密封 · 橙色为泡棉</figcaption></figure>
+            <figure><a href="V2/rear.png"><img src="V2/rear.png" width="1280" height="800" alt="V2 背盖的圆形调压孔、LED 小窗和四颗沉入式螺丝" loading="lazy"></a><figcaption>合盖 · 圆孔调压，右侧小窗看灯</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="test" aria-labelledby="test-title">
+          <div class="section-heading"><span>04</span><h2 id="test-title">通电与验收</h2></div>
+          <div class="note caution"><strong>先核对供电</strong><p>12 V × 0.47 A 是 5.64 W。单节电池在 3.7 V 时，即使按理想效率，电池侧也要约 1.52 A。老款 0.5 A 开关不能直接串在电池主回路。保留拨柄时须验证所选电源控制方案；充电板的输出额定和保护功能也要查实。</p></div>
+          <ol class="steps">
+            <li><strong>先单测风机。</strong>按实物标识确认引脚和极性，用带限流的额定 12 V 台式电源单独测试风机。电池和两块板先断开，别把 12 V 接到充电 USB-C。将细纸条固定在格栅外，观察前面吸入、左侧吹出。</li>
+            <li><strong>再验证单节供电。</strong>对照所购模块的资料，确认调压板可覆盖电芯的实际电压范围，而且能带风机启动和持续运行。空载电压调到风机额定值后，再测带载电压、电流与温升。若板上最低输入电压高于电芯可提供的电压，需更换合适的模块并复查托架。</li>
+            <li><strong>确认充电与保护。</strong>核对充电板、电芯、保护回路和开关控制的厂商资料。按实物端子标识接线并逐段测量。充电同时运行须有明确的负载管理支持。接线前断电、取出电芯，确认盖板没有夹线。</li>
+          </ol>
+          <fieldset class="checklist">
+            <legend>合盖验收</legend>
+            <label><input type="checkbox" id="check-slide"> 抽屉、半罩顺畅，滤棉四边压住</label>
+            <label><input type="checkbox" id="check-ports"> USB-C 插到底，指示灯可见，调压孔对准</label>
+            <label><input type="checkbox" id="check-exhaust"> 排风接缝贴合，通电后前吸左吹，无擦碰</label>
+            <label><input type="checkbox" id="check-power"> 带载电压、电流、开关与温升已经核对</label>
+          </fieldset>
+          <details><summary>风量弱、异响或启动失败怎么查？</summary><p>先断电，再看是否有滤棉折叠、泡棉内翻、风口贴墙、风机擦碰或线束碰叶轮。若只在单节供电时启动失败，检查调压板最低输入电压和带载电流，并与风机单独供电测试对照。</p></details>
+          <p class="fine-print">模型检查覆盖装配和几何净空，尚无 V2 实测滤烟效率、气密性或温升数据。工作台仍需有效通风，参考 <a href="https://www.hse.gov.uk/PUBNS/indg248.htm">HSE 焊烟防护资料</a>。</p>
+        </section>
+
+        <section id="files" aria-labelledby="files-title">
+          <div class="section-heading"><span>05</span><h2 id="files-title">文件与改模</h2></div>
+          <ul class="downloads">
+            <li><a href="V2/V2-fit.zip" download><strong>V2 打印与装配包</strong><span>六件 STL、五件试片、Blender、动画与装配图</span><span aria-hidden="true">↓</span></a></li>
+            <li><a href="V2/V2.blend" download><strong>Blender 工程</strong><span>第 130 帧查看爆炸装配</span><span aria-hidden="true">↓</span></a></li>
+            <li><a href="V2/design.py" download><strong>V2 参数化源文件</strong><span>修改风机、孔位和托架后重新生成 STL</span><span aria-hidden="true">↓</span></a></li>
+            <li><a href="https://github.com/yuhuang007/Extractor-fan/tree/main/retrofit"><strong>V1 轴流改版</strong><span>早期打印件、动画与改模脚本</span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+          <details>
+            <summary>重新生成 V2 文件</summary>
+            <p>在仓库根目录运行。准备 uv、Blender、FFmpeg。带 <code>--movie</code> 时 Blender 会输出 396 帧，最后一条命令在 Windows 上使用微软雅黑制作中文字幕并编码为 MP4。</p>
+            <pre><code>uv run --python 3.14 --with trimesh --with scipy --with manifold3d --with networkx python V2/design.py
+blender -b --factory-startup -P V2/blender.py -- --movie
+uv run --python 3.14 --with pillow python V2/video.py</code></pre>
+          </details>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>Extractor Fan</strong><p>原型设计 Thomas · <a href="LICENSE.md">CC BY-NC-SA 4.0 与改动说明</a></p></div>
+      <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
