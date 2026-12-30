@@ -1,12 +1,12 @@
 <div align="center">
 
-# Extractor Fan · 桌面抽焊烟机
+# 桌面抽焊烟机 · Extractor Fan
 
-**3D 打印机身 · 涡轮风机侧排 · 可抽换 10 mm 滤棉**
+**V2 涡轮侧排版** · 3D 打印外壳 · 可抽换 10 mm 滤棉
 
-[从零复刻教程](https://yuhuang007.github.io/Extractor-fan/) · [V2 打印与装配包](V2/V2-fit.zip) · [工程文件](V2/) · [历史版本](retrofit/)
+**[从零复刻教程](https://yuhuang007.github.io/Extractor-fan/)** · [下载 V2 打印包](V2/V2-fit.zip) · [Blender 工程](V2/V2.blend)
 
-<img src="web/cover.webp" alt="Extractor Fan V2 的圆形进风格栅、可拆半罩和侧排风口" width="960">
+<img src="web/readme-views.webp" alt="V2 正面和背面的正交视图。左图是圆形进风格栅和可拆半罩，右图是调压圆孔、指示灯窗和内嵌螺丝。" width="960">
 
 </div>
 
